@@ -31,3 +31,14 @@
 .letter-body strong{color:#18283e}
 .letter-body .letter-mantra{font:600 17px "Playfair Display";color:#98763b;letter-spacing:.01em;margin:28px 0}
 @media(max-width:800px){.letter-body{padding-left:18px;font-size:13px}}
+/* Beyond the Journey - Web Development */
+.developer-section{background:linear-gradient(135deg,#0d2343,#07172f);color:var(--cream);position:relative;overflow:hidden}
+.developer-inner{max-width:900px;margin:0 auto;text-align:center}
+.developer-section .section-kicker{color:var(--gold)}
+.developer-section h2{font-size:clamp(40px,5vw,64px);margin:25px 0}
+.developer-section h2 em{color:var(--gold)}
+.developer-description{max-width:650px;margin:0 auto;color:#b9c5d4;font-size:14px;line-height:1.9}
+.developer-tag{display:inline-block;margin-top:30px;padding:10px 20px;border:1px solid #d7b46a88;color:var(--gold-light);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.developer-note{margin-top:22px;color:#9eacbd;font-size:11px;letter-spacing:.04em}
+.developer-code{font-family:monospace;font-size:13px;color:var(--gold);margin-bottom:25px;opacity:.8}
+@media(max-width:800px){.developer-section h2{font-size:clamp(38px,10vw,52px)}.developer-description{font-size:13px}}
