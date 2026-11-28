@@ -20,6 +20,7 @@
     <nav class="nav">
       <a href="#journey">My Journey</a>
       <a href="#memories">Memories</a>
+      <a href="#reviews">Reviews</a>
       <a href="#gratitude">Gratitude</a>
       <a href="#development">What I Do</a>
       <a href="#wishes">Leave a Wish</a>
@@ -92,9 +93,58 @@
       </div>
     </section>
 
+    <section class="reviews-section section" id="reviews">
+      <div class="section-kicker">03 / YOUR VOICE, YOUR IMPRESSION</div>
+      <div class="reviews-heading">
+        <div>
+          <h2>Kind words.<br><em>Lasting memories.</em></h2>
+          <p>Leave a rating and a few words about your experience with me.</p>
+        </div>
+        <div class="reviews-summary" aria-live="polite">
+          <strong id="averageRating">—</strong>
+          <span class="summary-stars" id="averageStars" aria-label="No ratings yet">☆☆☆☆☆</span>
+          <small><span id="reviewCount">0</span> approved reviews</small>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <form class="review-form" id="reviewForm">
+          <h3>Leave a review</h3>
+          <p class="review-form-note">Your review will appear after it has been approved.</p>
+          <label>Your rating</label>
+          <div class="rating-picker" role="radiogroup" aria-label="Choose a star rating">
+            <input type="radio" id="rating5" name="rating" value="5" required>
+            <label for="rating5" aria-label="5 stars">★</label>
+            <input type="radio" id="rating4" name="rating" value="4">
+            <label for="rating4" aria-label="4 stars">★</label>
+            <input type="radio" id="rating3" name="rating" value="3">
+            <label for="rating3" aria-label="3 stars">★</label>
+            <input type="radio" id="rating2" name="rating" value="2">
+            <label for="rating2" aria-label="2 stars">★</label>
+            <input type="radio" id="rating1" name="rating" value="1">
+            <label for="rating1" aria-label="1 star">★</label>
+          </div>
+          <label for="reviewerName">Your name <span>(optional)</span></label>
+          <input id="reviewerName" name="name" maxlength="40" placeholder="Your name">
+          <label for="reviewMessage">Your review</label>
+          <textarea id="reviewMessage" name="message" rows="5" maxlength="500" required placeholder="Share a few kind words..."></textarea>
+          <button class="button button-gold" id="reviewSubmit" type="submit">Submit review <span>↗</span></button>
+          <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="recent-reviews">
+          <div class="recent-reviews-top">
+            <h3>Recent reviews</h3>
+            <span>APPROVED WORDS</span>
+          </div>
+          <div id="reviewsList" class="reviews-list" aria-live="polite">
+            <p class="reviews-empty">Loading reviews...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="quote-band" id="gratitude">
       <div class="quote-decoration">“</div>
-      <p class="section-kicker">03 / A HEART OF GRATITUDE</p>
+      <p class="section-kicker">04 / A HEART OF GRATITUDE</p>
       <blockquote>
         “For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.”
       </blockquote>
@@ -119,7 +169,7 @@
     <section class="developer-section section" id="development">
       <div class="developer-inner">
         <div class="section-kicker">
-          04 / BEYOND THE JOURNEY
+          05 / BEYOND THE JOURNEY
         </div>
 
         <div class="developer-code">
@@ -156,7 +206,7 @@
     </section>
 
     <section class="wishes section" id="wishes">
-      <div class="section-kicker">05 / YOUR WORDS, MY JOY</div>
+      <div class="section-kicker">06 / YOUR WORDS, MY JOY</div>
       <div class="wishes-grid">
         <div>
           <h2>Make this day<br><em>even brighter.</em></h2>
@@ -175,7 +225,7 @@
     </section>
 
     <section class="future-letter section" id="future-self">
-      <div class="section-kicker">06 / A NOTE TO TOMORROW</div>
+      <div class="section-kicker">07 / A NOTE TO TOMORROW</div>
       <div class="future-letter-inner">
         <p class="letter-eyebrow">To the man I am becoming…</p>
         <h2>A Letter to My<br><em>Future Self</em></h2>
@@ -202,5 +252,6 @@
 
   <footer><span>© 2026 Akinwale Akinola</span><span>MADE WITH GRATITUDE <b>✦</b></span></footer>
   <script src="script.js"></script>
+  <script type="module" src="ratings.js"></script>
 </body>
 </html>
