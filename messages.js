@@ -6,7 +6,6 @@ import {
   getDocs,
   query,
   where,
-  limit,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
@@ -21,10 +20,17 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
 const messageForm = document.querySelector("#messageForm");
 const messageStatus = document.querySelector("#messageStatus");
 const messageSubmit = document.querySelector("#messageSubmit");
 const messagesList = document.querySelector("#messagesList");
+const messagesDisplay = document.querySelector(".messages-display");
+
+const MESSAGES_PER_PAGE = 6;
+let approvedMessages = [];
+let visibleMessages = 0;
+let loadMoreButton;
 
 function setStatus(message, type = "") {
   messageStatus.textContent = message;
@@ -47,42 +53,79 @@ function createMessageCard(data) {
   return card;
 }
 
+function renderNextMessages() {
+  const nextBatch = approvedMessages.slice(
+    visibleMessages,
+    visibleMessages + MESSAGES_PER_PAGE
+  );
+
+  nextBatch.forEach(item => {
+    messagesList.appendChild(createMessageCard(item));
+  });
+
+  visibleMessages += nextBatch.length;
+
+  if (loadMoreButton) {
+    const remaining = approvedMessages.length - visibleMessages;
+    loadMoreButton.hidden = remaining <= 0;
+    loadMoreButton.textContent = remaining > 0
+      ? `Load more messages (${remaining} remaining)`
+      : "All messages loaded";
+  }
+}
+
 async function loadMessages() {
   try {
     const approvedMessagesQuery = query(
       collection(db, "reviews"),
-      where("approved", "==", true),
-      limit(100)
+      where("approved", "==", true)
     );
-    const snapshot = await getDocs(approvedMessagesQuery);
-    const messages = snapshot.docs.map(doc => doc.data());
 
-    messages.sort((a, b) => {
+    const snapshot = await getDocs(approvedMessagesQuery);
+    approvedMessages = snapshot.docs.map(doc => doc.data());
+
+    // Show the newest approved messages first.
+    approvedMessages.sort((a, b) => {
       const aTime = a.createdAt?.toMillis?.() ?? 0;
       const bTime = b.createdAt?.toMillis?.() ?? 0;
       return bTime - aTime;
     });
 
     messagesList.replaceChildren();
-    if (!messages.length) {
+    visibleMessages = 0;
+
+    if (!approvedMessages.length) {
       const empty = document.createElement("p");
       empty.className = "messages-empty";
       empty.textContent = "No messages have been published yet. Be the first to leave one.";
       messagesList.appendChild(empty);
+      if (loadMoreButton) loadMoreButton.hidden = true;
       return;
     }
 
-    messages.slice(0, 8).forEach(item => {
-      messagesList.appendChild(createMessageCard(item));
-    });
+    renderNextMessages();
   } catch (error) {
     console.error("Could not load approved birthday messages:", error);
     messagesList.innerHTML = '<p class="messages-empty">Messages are temporarily unavailable. Please try again later.</p>';
+    if (loadMoreButton) loadMoreButton.hidden = true;
   }
+}
+
+// Create the Load More button without requiring changes to index.html.
+if (messagesDisplay && messagesList) {
+  loadMoreButton = document.createElement("button");
+  loadMoreButton.type = "button";
+  loadMoreButton.className = "button button-gold";
+  loadMoreButton.textContent = "Load more messages";
+  loadMoreButton.style.marginTop = "18px";
+  loadMoreButton.hidden = true;
+  loadMoreButton.addEventListener("click", renderNextMessages);
+  messagesDisplay.appendChild(loadMoreButton);
 }
 
 messageForm?.addEventListener("submit", async event => {
   event.preventDefault();
+
   const name = messageForm.querySelector("#guestName").value.trim();
   const message = messageForm.querySelector("#wishMessage").value.trim();
 
@@ -90,6 +133,7 @@ messageForm?.addEventListener("submit", async event => {
     setStatus("Please enter your name and birthday message.", "error");
     return;
   }
+
   if (name.length > 40 || message.length > 500) {
     setStatus("Your name must be 40 characters or fewer and your message 500 or fewer.", "error");
     return;
@@ -106,6 +150,7 @@ messageForm?.addEventListener("submit", async event => {
       createdAt: serverTimestamp(),
       approved: false
     });
+
     messageForm.reset();
     setStatus("Thank you! Your message has been received and will appear after approval.", "success");
   } catch (error) {
