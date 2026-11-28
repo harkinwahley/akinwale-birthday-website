@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -21,7 +22,7 @@
       <a href="#memories">Memories</a>
       <a href="#gratitude">Gratitude</a>
       <a href="#development">What I Do</a>
-      <a href="#wishes">Leave a Wish</a>
+      <a href="#birthday-messages">Birthday Messages</a>
       <a href="#future-self">Future Self</a>
     </nav>
   </header>
@@ -93,7 +94,7 @@
 
     <section class="quote-band" id="gratitude">
       <div class="quote-decoration">“</div>
-      <p class="section-kicker">03 / A HEART OF GRATITUDE</p>
+      <p class="section-kicker">04 / A HEART OF GRATITUDE</p>
       <blockquote>
         “For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.”
       </blockquote>
@@ -118,7 +119,7 @@
     <section class="developer-section section" id="development">
       <div class="developer-inner">
         <div class="section-kicker">
-          04 / BEYOND THE JOURNEY
+          05 / BEYOND THE JOURNEY
         </div>
 
         <div class="developer-code">
@@ -154,27 +155,38 @@
       </div>
     </section>
 
-    <section class="wishes section" id="wishes">
-      <div class="section-kicker">05 / YOUR WORDS, MY JOY</div>
+    <section class="wishes section" id="birthday-messages">
+      <div class="section-kicker">06 / YOUR WORDS, MY JOY</div>
       <div class="wishes-grid">
         <div>
-          <h2>Make this day<br><em>even brighter.</em></h2>
+          <h2>Kind words.<br><em>Lasting memories.</em></h2>
           <p class="lead">Your prayers, kind words, and good wishes mean a lot to me. Leave a birthday message below.</p>
-          <p class="small-note">Your message will open in WhatsApp, ready for you to send to me.</p>
+          <p class="small-note">Messages are reviewed before they appear publicly on this page. Thank you for being part of my story.</p>
         </div>
-        <form class="wish-form" id="wishForm">
-          <label for="guestName">Your name</label>
-          <input id="guestName" name="guestName" placeholder="What should I call you?" required />
-          <label for="wishMessage">Your birthday message</label>
-          <textarea id="wishMessage" name="wishMessage" rows="5" placeholder="Write a prayer, wish, or a few kind words..." required></textarea>
-          <button class="button button-gold" type="submit">Send birthday wish <span>↗</span></button>
-          <p class="form-hint">No account or sign-up needed.</p>
-        </form>
+        <div class="message-panel">
+          <form class="wish-form" id="messageForm">
+            <label for="guestName">Your name</label>
+            <input id="guestName" name="name" maxlength="40" placeholder="What should I call you?" required />
+            <label for="wishMessage">Your birthday message</label>
+            <textarea id="wishMessage" name="message" rows="5" maxlength="500" placeholder="Write a prayer, wish, or a few kind words..." required></textarea>
+            <button class="button button-gold" id="messageSubmit" type="submit">Submit message <span>↗</span></button>
+            <p class="form-hint" id="messageStatus" role="status" aria-live="polite">No account or sign-up needed.</p>
+          </form>
+          <div class="messages-display">
+            <div class="messages-display-heading">
+              <h3>Birthday messages</h3>
+              <span>APPROVED MESSAGES</span>
+            </div>
+            <div id="messagesList" class="messages-list" aria-live="polite">
+              <p class="messages-empty">Loading messages...</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="future-letter section" id="future-self">
-      <div class="section-kicker">06 / A NOTE TO TOMORROW</div>
+      <div class="section-kicker">07 / A NOTE TO TOMORROW</div>
       <div class="future-letter-inner">
         <p class="letter-eyebrow">To the man I am becoming…</p>
         <h2>A Letter to My<br><em>Future Self</em></h2>
@@ -201,5 +213,6 @@
 
   <footer><span>© 2026 Akinwale Akinola</span><span>MADE WITH GRATITUDE <b>✦</b></span></footer>
   <script src="script.js"></script>
+  <script type="module" src="messages.js"></script>
 </body>
 </html>
